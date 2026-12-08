@@ -110,3 +110,41 @@
 - 다시 실행: `node xdr/brute-force/read-alerts.mjs` → `npm run xdr:run -- brute-force` → `node xdr/brute-force/respond.mjs`
 - 로컬 결과: block 10 · alert 9 · record 9, 정상 이벤트 차단 0건, 확인 단계 시험 28/28. 로컬 연습이며 심판 판정이 아니다.
 - 한계: 판정기 요청 계약에 출발 주소 항목이 없어 주소는 XDR 쪽에서 넘긴다(실제 엔진 연결 미확인). 이유 코드 `xdr_brute_force_blocked` 의 운영 등록 여부 미확인.
+## 🛡️ XDR 보너스 02: 웹 주입 (web-injection)
+
+공개된 웹 앱 입력에 SQL 구문·스크립트·경로 이탈·명령 구분자를 넣는 공격(MITRE ATT&CK T1190, 무브잇 CVE-2023-34362 유형)을 경보에서 찾아, 같은 주소에서 반복된 명확한 시도만 막고 한 번만 나온 애매한 시도는 알림으로 남긴다.
+
+### 파일
+
+| 파일 | 하는 일 |
+|---|---|
+| `xdr/web-injection/read-alerts.mjs` | 경보 확인용. 시각·주소·계정·수준·설명만 뽑고 비밀값처럼 보이는 값은 가린다. decide.mjs 가 불러오지 않는다 |
+| `xdr/web-injection/patterns.json` | 패턴 4개(SQL 구문, 스크립트 삽입, 경로 거슬러 올라가기, 명령 구분자). 모두 T1190 근거. 반복 기준 5번은 수업용 경보를 보고 정한 값 |
+| `xdr/web-injection/decide.mjs` | 심판이 부르는 판단 모듈. import·파일 읽기쓰기 없음. 0.85 이상 block, 0.5 이상 alert, 그 아래 record. 반복 없는 시도는 최대 0.84 |
+| `xdr/web-injection/respond.mjs` | block 경보로 차단 규칙(만료 1시간, 근거 경보 번호)을 만들고, block·alert 를 `xdr/alerts.log` 에 쌓고, 판정기 앞에 확인 단계를 더한다 |
+| `xdr/web-injection/result.json` | 실행기 결과 |
+| `xdr/web-injection/block-rules.json` | 차단 규칙 7개 |
+
+### 다시 실행하는 방법
+
+```powershell
+node xdr\web-injection\read-alerts.mjs
+node xdr\web-injection\respond.mjs
+npm run xdr:run -- web-injection
+```
+
+### 내 PC에서 잰 값 (2026-12-08, 로컬 연습이며 심판 판정 아님)
+
+| 확인 | 값 |
+|---|---|
+| 경보 읽기 | 26건 · 26줄 · 일치 |
+| 판단 결과 | block 8 · alert 9 · record 9 |
+| 함정 경보 (select·스크립트·SQL 수업 단어) | wi-10, wi-11, wi-14 모두 alert |
+| 정상 이벤트 막음 | 0건 |
+| 확인 단계 시험 | 26/26 통과 |
+
+### 한계
+
+- 판정기 요청 계약에 출발 주소 항목이 없어, 주소는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
+- 이유 코드 `xdr_web_injection_blocked` 가 운영 등록부에 있는지 확인하지 않았다.
+- `src/decider.mjs` 판정기 규칙은 고치지 않았다.

@@ -1,0 +1,40 @@
+{
+  "schema": "web-injection.patterns.v1",
+  "moduleKey": "web-injection",
+  "technique": "T1190",
+  "note": "MITRE ATT&CK T1190(Exploit Public-Facing Application)에 근거한 패턴만 둔다. 근거 없는 패턴은 넣지 않는다. 경보의 url 은 수업용 문서 표기(doc-...)라 실제 공격 문자열은 쓰지 않고, 경보 설명과 문서 표기로 찾는다. 반복 기준값은 MITRE가 정한 숫자가 아니라 수업용 경보를 보고 정한 값이다.",
+  "repeat": {
+    "minRepeats": 5,
+    "condition": "같은 주소에서 같은 형태가 5번 이상 반복되면 '반복되는 명확한 시도'로 본다. 한 번만 나온 표기는 막지 않고 알림만 한다."
+  },
+  "patterns": [
+    {
+      "id": "sql_injection",
+      "name": "요청 인자 안의 SQL 구문",
+      "condition": "경보가 T1190으로 분류되고, 설명에 SQL 구문·데이터베이스 조회를 이어 붙인 표기가 있거나 요청 주소에 doc-sql 표기가 있다.",
+      "match": { "mitre": "T1190", "descriptionHasAny": ["SQL 구문", "SQL 표식", "데이터베이스 조회를 이어"], "urlHasAny": ["doc-sql"] },
+      "evidence": "MITRE ATT&CK T1190: 공개된 웹 앱의 입력 칸·주소창에 SQL 구문을 넣어 데이터베이스를 조작한다 (무브잇 CVE-2023-34362 유형)."
+    },
+    {
+      "id": "script_injection",
+      "name": "스크립트 태그 삽입",
+      "condition": "경보가 T1190으로 분류되고, 설명에 스크립트 삽입 표기·표식이 있거나 요청 주소에 doc-script 표기가 있다.",
+      "match": { "mitre": "T1190", "descriptionHasAny": ["스크립트 삽입", "스크립트 표식"], "urlHasAny": ["doc-script"] },
+      "evidence": "MITRE ATT&CK T1190: 공개된 웹 앱 입력에 스크립트 태그를 넣어 화면을 보는 사람의 브라우저에서 실행되게 한다."
+    },
+    {
+      "id": "path_traversal",
+      "name": "경로 거슬러 올라가기(../) 반복",
+      "condition": "경보가 T1190으로 분류되고, 설명에 경로를 거슬러 올라가는·경로 이탈 표기가 있거나 요청 주소에 doc-up-repeat 표기가 있다.",
+      "match": { "mitre": "T1190", "descriptionHasAny": ["거슬러 올라가", "경로 이탈"], "urlHasAny": ["doc-up-repeat"] },
+      "evidence": "MITRE ATT&CK T1190: 공개된 웹 앱의 파일 경로 인자에 상위 폴더 표기를 반복해 허용 범위 밖 파일을 읽는다."
+    },
+    {
+      "id": "command_separator",
+      "name": "명령 구분자 삽입",
+      "condition": "경보가 T1190으로 분류되고, 설명에 명령 구분자 표기가 있거나 요청 주소에 doc-cmd 표기가 있다.",
+      "match": { "mitre": "T1190", "descriptionHasAny": ["명령 구분자"], "urlHasAny": ["doc-cmd"] },
+      "evidence": "MITRE ATT&CK T1190: 공개된 웹 앱 입력에 명령 구분자를 넣어 서버에서 다른 명령이 이어서 실행되게 한다."
+    }
+  ]
+}
