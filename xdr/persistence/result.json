@@ -1,0 +1,155 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "persistence",
+  "decisions": [
+    {
+      "alertId": "ps-01",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1543·T1053 · 서명 없는 서비스 생성·변경 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "alertId": "ps-02",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "alertId": "ps-03",
+      "action": "block",
+      "confidence": 0.85,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "alertId": "ps-04",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1543·T1053 · 서명 없는 서비스 생성·변경 + 여러 지속 수단·연속 등록"
+    },
+    {
+      "alertId": "ps-05",
+      "action": "block",
+      "confidence": 0.85,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "alertId": "ps-06",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1543·T1053 · 서명 없는 서비스 생성·변경 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "alertId": "ps-07",
+      "action": "block",
+      "confidence": 0.85,
+      "reason": "T1543·T1053 · 임시 폴더·시작 폴더를 가리키는 실행 파일 + 여러 지속 수단·연속 등록"
+    },
+    {
+      "alertId": "ps-08",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "alertId": "ps-09",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-10",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-11",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-12",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-13",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "T1543·T1053 · 임시 폴더·시작 폴더를 가리키는 실행 파일 하나뿐: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-14",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-15",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-16",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1543·T1053 · 뚜렷한 신호 없음: 막지 않고 알림"
+    },
+    {
+      "alertId": "ps-17",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1543·T1053 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "ps-18",
+      "action": "record",
+      "confidence": 0.1,
+      "reason": "규칙 수준 2: 평소 목록에 있는 서비스·예약 작업으로 기록"
+    },
+    {
+      "alertId": "ps-19",
+      "action": "record",
+      "confidence": 0.1,
+      "reason": "규칙 수준 3: 평소 목록에 있는 서비스·예약 작업으로 기록"
+    },
+    {
+      "alertId": "ps-20",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1543·T1053 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "ps-21",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1543·T1053 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "ps-22",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1543·T1053 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "ps-23",
+      "action": "record",
+      "confidence": 0.1,
+      "reason": "규칙 수준 2: 평소 목록에 있는 서비스·예약 작업으로 기록"
+    },
+    {
+      "alertId": "ps-24",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1543·T1053 해당 없음: 정상 이벤트로 기록"
+    }
+  ],
+  "counts": {
+    "block": 8,
+    "alert": 8,
+    "record": 8
+  }
+}

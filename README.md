@@ -191,3 +191,48 @@ node xdr\known-cve\respond.mjs
 - 판정기 요청 계약에 출발 주소 항목이 없어, 주소는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
 - 이유 코드 `xdr_known_cve_blocked` 가 운영 등록부에 있는지 확인하지 않았다.
 - `src/decider.mjs` 판정기 규칙은 고치지 않았다. 영향받는 라이브러리 버전 찾기·패치는 이 모듈 범위 밖이다.
+
+## 🛡️ XDR 보너스 04: 몰래 심어진 프로그램 (persistence)
+
+서명 없는 새 서비스, 처음 보는 예약 작업, 시작 폴더 변경처럼 다시 켜도 살아남으려고 심어 둔 프로그램(MITRE ATT&CK T1543 서비스, T1053 예약 작업)을 경보에서 찾아, 신호가 2개 이상 겹치고 규칙 수준이 높은 경우만 그 등록을 일으킨 출발 주소를 격리하고, 신호가 하나뿐인 애매한 경우는 알림으로 남긴다.
+
+### 파일
+
+| 파일 | 하는 일 |
+|---|---|
+| `xdr/persistence/read-alerts.mjs` | 경보 확인용. 시각·주소·계정·수준·설명만 뽑고 비밀값처럼 보이는 값은 가린다. decide.mjs 가 불러오지 않는다 |
+| `xdr/persistence/patterns.json` | 패턴 4개(서명 없는 서비스, 평소 목록에 없는 예약 작업·서비스, 임시·시작 폴더 실행 파일, 여러 지속 수단·연속 등록). T1543·T1053 근거. 막는 신호 수 2개 이상, 규칙 수준 3 이하는 기록 |
+| `xdr/persistence/decide.mjs` | 심판이 부르는 판단 모듈. import·파일 읽기쓰기 없음. 신호 2개 이상 + 수준 10 이상이면 block, 신호 1개 이하는 최대 0.84로 alert, 수준 3 이하나 T1543·T1053 아니면 record |
+| `xdr/persistence/respond.mjs` | block 경보로 격리 규칙(만료 1시간, 근거 경보 번호)을 만들고, block·alert 를 `xdr/alerts.log` 에 쌓고(실행 파일 경로는 쓰지 않음), 판정기 앞에 확인 단계를 더한다 |
+| `xdr/persistence/result.json` | 실행기 결과 |
+| `xdr/persistence/block-rules.json` | 격리 규칙 7개 |
+
+### 다시 실행하는 방법
+
+```powershell
+node xdr\persistence\read-alerts.mjs
+npm run xdr:run -- persistence
+node xdr\persistence\respond.mjs
+```
+
+`respond.mjs` 는 실행할 때마다 `xdr/alerts.log` 에 16줄을 더 붙인다.
+
+### 내 PC에서 잰 값 (2026-12-08, 로컬 연습이며 심판 판정 아님)
+
+| 확인 | 값 |
+|---|---|
+| 경보 읽기 | 24건 · 24줄 · 일치 |
+| 판단 결과 | block 8 · alert 8 · record 8 |
+| 신호 하나뿐인 경보 (임시 폴더 실행 파일, 서비스 등록 없음) | ps-13 alert |
+| MITRE 번호가 있지만 평소 항목인 경보 (평소 업데이트, 서명된 기존 서비스, 기존 예약 작업) | ps-18, ps-19, ps-23 record |
+| 정상 이벤트 막음 | 0건 |
+| 확인 단계 시험 | 24/24 통과 |
+| alerts.log 안 실행 파일 경로 | 0개 |
+
+### 한계
+
+- 경보의 `agent.name` 은 모두 같은 감시 대상 PC 라서 장치 이름으로 격리하면 정상 사용자까지 막힌다. 그래서 등록을 일으킨 출발 주소로 격리한다.
+- 판정기 요청 계약에 출발 주소 항목이 없어, 주소는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
+- 정상 서명을 단 업데이트 뒤에 숨는 형태(선버스트)는 이 수업용 경보에 없어 다루지 않았다.
+- 이유 코드 `xdr_persistence_isolated` 가 운영 등록부에 있는지 확인하지 않았다.
+- `src/decider.mjs` 판정기 규칙은 고치지 않았다.

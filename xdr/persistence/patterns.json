@@ -1,0 +1,38 @@
+{
+  "schema": "persistence.patterns.v1",
+  "moduleKey": "persistence",
+  "techniques": ["T1543", "T1053"],
+  "note": "MITRE ATT&CK T1543(Create or Modify System Process: 서비스 생성·변경)과 T1053(Scheduled Task/Job: 예약 작업)에 근거한 패턴만 둔다. 근거 없는 패턴은 넣지 않는다. 신호 하나만으로는 막지 않고, 아래 신호가 2개 이상 겹치고 규칙 수준이 높을 때만 막는다. Wazuh 규칙 수준 3 이하(정상·낮은 우선순위 알림)는 기존 서명 서비스·평소 업데이트처럼 평소 목록에 있는 항목이라 기록만 한다. 경보의 agent.name 은 모두 같은 감시 대상 PC 라서 격리 기준으로 쓰면 정상 사용자까지 막힌다. 그래서 격리는 등록을 일으킨 출발 주소 기준으로 한다.",
+  "minSignals": 2,
+  "recordAtOrBelowLevel": 3,
+  "patterns": [
+    {
+      "id": "unsigned_service",
+      "name": "서명 없는 서비스 생성·변경",
+      "condition": "경보가 T1543 이고, 설명에 서명이 없다는 표기가 있다. '서명은 확인되지 않았습니다', '서명은 아직 모릅니다'처럼 확인 전 상태는 해당하지 않는다.",
+      "match": { "mitre": "T1543", "descriptionHasAny": ["서명 없는", "서명이 없습니다"] },
+      "evidence": "MITRE ATT&CK T1543.003(Windows Service): 공격자는 서명 없는 실행 파일을 서비스로 등록해 다시 켜도 살아남는다."
+    },
+    {
+      "id": "unfamiliar_task_or_service",
+      "name": "평소 목록에 없는 예약 작업·서비스",
+      "condition": "경보가 T1543 또는 T1053 이고, 설명에 처음 보는·평소 목록에 없는·임의 문자열 이름이라는 표기가 있다.",
+      "match": { "mitreAny": ["T1543", "T1053"], "descriptionHasAny": ["처음 보는", "평소 목록에 없는", "임의 문자열"] },
+      "evidence": "MITRE ATT&CK T1053.005(Scheduled Task), T1543.003: 평소 기준 목록과 비교해 새로 생긴 항목을 찾는 것이 권장 탐지 방법이다 (선버스트 공격자도 예약 작업을 잠깐 바꿨다 되돌렸다)."
+    },
+    {
+      "id": "temp_or_startup_path",
+      "name": "임시 폴더·시작 폴더를 가리키는 실행 파일",
+      "condition": "경보가 T1543 또는 T1053 이고, 실행 파일 경로가 사용자 임시 폴더(AppData\\Local\\Temp) 또는 시작 폴더(Startup)에 있다.",
+      "match": { "mitreAny": ["T1543", "T1053"], "pathHasAny": ["\\AppData\\Local\\Temp\\", "\\Startup\\"] },
+      "evidence": "MITRE ATT&CK T1543·T1053: 등록된 서비스·예약 작업이 사용자가 쓸 수 있는 임시 폴더의 파일을 실행하면 악성일 가능성이 높다. 시작 폴더는 MITRE 에서 T1547.001 로도 분류된다."
+    },
+    {
+      "id": "multiple_persistence",
+      "name": "여러 지속 수단·연속 등록",
+      "condition": "한 경보에 T1543 과 T1053 이 함께 있거나, 같은 주소에서 등록이 2건 이상 이어졌다.",
+      "match": { "mitreAll": ["T1543", "T1053"], "orMinCount": 2 },
+      "evidence": "MITRE ATT&CK T1543·T1053: 공격자는 하나가 지워져도 살아남도록 서비스·예약 작업·시작 항목을 여러 개 겹쳐 심는다."
+    }
+  ]
+}

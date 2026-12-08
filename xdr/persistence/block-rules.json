@@ -1,0 +1,83 @@
+{
+  "schema": "persistence.block-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "203.0.113.12",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-01",
+        "ps-02"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1543·T1053 · 서명 없는 서비스 생성·변경 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "198.51.100.12",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-03"
+      ],
+      "maxConfidence": 0.85,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "192.0.2.12",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-04"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1543·T1053 · 서명 없는 서비스 생성·변경 + 여러 지속 수단·연속 등록"
+    },
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "203.0.113.19",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-05"
+      ],
+      "maxConfidence": 0.85,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "198.51.100.19",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-06"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1543·T1053 · 서명 없는 서비스 생성·변경 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    },
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "192.0.2.19",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-07"
+      ],
+      "maxConfidence": 0.85,
+      "reason": "T1543·T1053 · 임시 폴더·시작 폴더를 가리키는 실행 파일 + 여러 지속 수단·연속 등록"
+    },
+    {
+      "ruleId": "xdr.persistence_isolate",
+      "srcip": "203.0.113.33",
+      "createdAt": "2026-12-08T05:31:49.639Z",
+      "expiresAt": "2026-12-08T06:31:49.639Z",
+      "evidenceAlertIds": [
+        "ps-08"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1543·T1053 · 평소 목록에 없는 예약 작업·서비스 + 임시 폴더·시작 폴더를 가리키는 실행 파일"
+    }
+  ]
+}
