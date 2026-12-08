@@ -236,3 +236,49 @@ node xdr\persistence\respond.mjs
 - 정상 서명을 단 업데이트 뒤에 숨는 형태(선버스트)는 이 수업용 경보에 없어 다루지 않았다.
 - 이유 코드 `xdr_persistence_isolated` 가 운영 등록부에 있는지 확인하지 않았다.
 - `src/decider.mjs` 판정기 규칙은 고치지 않았다.
+
+## 🛡️ XDR 보너스 05: 권한 가로채기 (privilege)
+
+평범한 계정이 관리자 그룹에 들어가거나 처음 보는 주소·업무 시간 밖에 관리자 명령을 실행하는 권한 상승(MITRE ATT&CK T1068 권한 상승 악용, T1078 정상 계정 도용)을 경보에서 찾아, 신호가 2개 이상 겹치고 규칙 수준이 높은 경우만 그 계정과 출발 주소를 묶은 세션을 거두고, 신호가 하나뿐인 애매한 경우는 알림으로 남긴다.
+
+### 파일
+
+| 파일 | 하는 일 |
+|---|---|
+| `xdr/privilege/read-alerts.mjs` | 경보 확인용. 시각·주소·계정·수준·설명만 뽑고 비밀값처럼 보이는 값은 가린다. decide.mjs 가 불러오지 않는다 |
+| `xdr/privilege/patterns.json` | 패턴 4개(관리자 그룹 추가, 관리자 명령 실행·권한 전환, 처음 보는 주소·업무 시간 밖·다른 계정 권한, 상승 직후 사용·반복 추가). T1068·T1078 근거. 관리자 그룹은 administrators 만 |
+| `xdr/privilege/decide.mjs` | 심판이 부르는 판단 모듈. import·파일 읽기쓰기 없음. 신호 2개 이상 + 수준 10 이상이면 block, 신호 1개 이하는 최대 0.84로 alert, 수준 3 이하나 T1068·T1078 아니면 record |
+| `xdr/privilege/respond.mjs` | block 경보로 세션(계정+주소) 거두기 규칙(만료 1시간, 근거 경보 번호)을 만들고, block·alert 를 `xdr/alerts.log` 에 쌓고, 판정기 앞에 확인 단계를 더한다 |
+| `xdr/privilege/result.json` | 실행기 결과 |
+| `xdr/privilege/block-rules.json` | 세션 거두기 규칙 8개 |
+
+### 다시 실행하는 방법
+
+```powershell
+node xdr\privilege\read-alerts.mjs
+npm run xdr:run -- privilege
+node xdr\privilege\respond.mjs
+```
+
+`respond.mjs` 는 실행할 때마다 `xdr/alerts.log` 에 17줄을 더 붙인다.
+
+### 내 PC에서 잰 값 (2026-12-08, 로컬 연습이며 심판 판정 아님)
+
+| 확인 | 값 |
+|---|---|
+| 경보 읽기 | 26건 · 26줄 · 일치 |
+| 판단 결과 | block 9 · alert 8 · record 9 |
+| 함정 경보 (취소된 상승 창, 관리자 아닌 그룹 추가, 평소 주소 관리자 명령, 명령 없는 상승) | pv-10, pv-11, pv-12, pv-14 모두 alert |
+| 수업용 관리 계정 로그인 | pv-21 record |
+| 정상 이벤트 막음 | 0건 |
+| 확인 단계 시험 | 26/26 통과 |
+| 세션을 거둔 계정의 평소 주소 정상 경보 | 6/6 통과 |
+
+### 한계
+
+- 같은 계정이 평소 주소에서 정상으로 쓰는 경보가 있어서 계정 전체가 아니라 계정과 출발 주소를 묶은 세션 단위로 거둔다.
+- 판정기 요청의 `subjectId` 는 가명 주체 ID 라 경보의 계정 이름과 직접 비교할 수 없고 출발 주소 항목도 없어, 계정과 주소는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
+- `pv-05` 처럼 한 경보에 여러 계정이 추가된 경우, 경보에 적힌 계정 하나만 세션으로 거둔다. 나머지 계정 이름은 경보에 없다.
+- 비밀번호 재설정·관리자 그룹 원상 복구는 이 모듈 범위 밖이다.
+- 이유 코드 `xdr_privilege_session_revoked` 가 운영 등록부에 있는지 확인하지 않았다.
+- `src/decider.mjs` 판정기 규칙은 고치지 않았다.

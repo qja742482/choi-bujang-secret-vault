@@ -1,0 +1,102 @@
+{
+  "schema": "privilege.revoke-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user01",
+      "srcip": "203.0.113.11",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-01",
+        "pv-02"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1068·T1078 · 관리자 그룹 추가 + 처음 보는 주소·업무 시간 밖·다른 계정 권한"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user02",
+      "srcip": "198.51.100.11",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-03"
+      ],
+      "maxConfidence": 0.85,
+      "reason": "T1068·T1078 · 관리자 명령 실행·관리자 권한 전환 + 처음 보는 주소·업무 시간 밖·다른 계정 권한"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user03",
+      "srcip": "192.0.2.11",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-04"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1068·T1078 · 관리자 그룹 추가 + 관리자 명령 실행·관리자 권한 전환"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user04",
+      "srcip": "203.0.113.17",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-05"
+      ],
+      "maxConfidence": 0.85,
+      "reason": "T1068·T1078 · 관리자 그룹 추가 + 상승 직후 사용·반복 추가"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user05",
+      "srcip": "198.51.100.17",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-06"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1068·T1078 · 관리자 명령 실행·관리자 권한 전환 + 처음 보는 주소·업무 시간 밖·다른 계정 권한"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user06",
+      "srcip": "192.0.2.17",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-07"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1068·T1078 · 관리자 그룹 추가 + 관리자 명령 실행·관리자 권한 전환 + 처음 보는 주소·업무 시간 밖·다른 계정 권한 + 상승 직후 사용·반복 추가"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user07",
+      "srcip": "203.0.113.27",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-08"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1068·T1078 · 관리자 명령 실행·관리자 권한 전환 + 처음 보는 주소·업무 시간 밖·다른 계정 권한"
+    },
+    {
+      "ruleId": "xdr.privilege_session_revoke",
+      "srcuser": "user08",
+      "srcip": "198.51.100.27",
+      "createdAt": "2026-12-08T05:55:12.247Z",
+      "expiresAt": "2026-12-08T06:55:12.247Z",
+      "evidenceAlertIds": [
+        "pv-09"
+      ],
+      "maxConfidence": 0.85,
+      "reason": "T1068·T1078 · 관리자 그룹 추가 + 상승 직후 사용·반복 추가"
+    }
+  ]
+}
