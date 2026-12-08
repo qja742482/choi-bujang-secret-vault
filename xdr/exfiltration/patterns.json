@@ -1,0 +1,41 @@
+{
+  "schema": "exfiltration.patterns.v1",
+  "moduleKey": "exfiltration",
+  "techniques": ["T1041", "T1048"],
+  "note": "MITRE ATT&CK T1041(Exfiltration Over C2 Channel: 명령 통로로 유출)과 T1048(Exfiltration Over Alternative Protocol: 다른 프로토콜로 유출)에 근거한 패턴만 둔다. 근거 없는 패턴은 넣지 않는다. 신호 하나만으로는 막지 않고, 아래 신호가 2개 이상 겹치고 규칙 수준이 높을 때만 막는다. 대용량 기준 50MB·많은 파일 50건·반복 5번은 MITRE 가 정한 숫자가 아니라 수업용 경보를 보고 정한 값이다(정상·애매 최대 15MB, 유출 최소 70MB). 사용자별 평소 전송량은 경보에 없어 고정 기준을 쓴다. 막는 단위는 목적지 주소이며, 수업 서버·자료실처럼 정상 경보에 나오는 목적지는 막지 않는다. USB 같은 물리 매체 유출(T1052)은 네트워크 목적지가 없어 다루지 않는다.",
+  "minSignals": 2,
+  "recordAtOrBelowLevel": 3,
+  "largeBytes": 50000000,
+  "bulkFiles": 50,
+  "bulkRepeats": 5,
+  "patterns": [
+    {
+      "id": "large_transfer",
+      "name": "대용량 외부 전송",
+      "condition": "경보가 T1041 또는 T1048 이고, 목적지가 있으며, 전송량이 50MB 이상이다.",
+      "match": { "mitreAny": ["T1041", "T1048"], "requiresDst": true, "minBytes": 50000000 },
+      "evidence": "MITRE ATT&CK T1048·T1041: 유출은 평소보다 훨씬 많은 자료가 바깥으로 나가는 형태로 드러난다 (카드 3사 사건도 한 사람이 짧은 기간에 대량을 옮겼다)."
+    },
+    {
+      "id": "unfamiliar_destination",
+      "name": "처음 보는·평소와 다른 목적지",
+      "condition": "경보가 T1041 또는 T1048 이고, 목적지가 있으며, 설명에 처음 보는·외부·평소에 쓰지 않던·평소와 다른 목적지 표기가 있다.",
+      "match": { "mitreAny": ["T1041", "T1048"], "requiresDst": true, "descriptionHasAny": ["처음 보는", "처음 봅니다", "외부 주소", "평소에 쓰지 않던", "평소와 다른 주소"] },
+      "evidence": "MITRE ATT&CK T1048: 공격자는 평소 통신하지 않던 목적지·포트·프로토콜로 자료를 내보낸다."
+    },
+    {
+      "id": "off_hours_or_archive",
+      "name": "업무 시간 밖·압축 파일 반출",
+      "condition": "경보가 T1041 또는 T1048 이고, 설명에 수업·업무 시간 밖 또는 압축 파일 표기가 있다. 전송 전 압축만 있는 경우는 이 신호 하나뿐이라 막지 않는다.",
+      "match": { "mitreAny": ["T1041", "T1048"], "descriptionHasAny": ["수업 시간 밖", "업무 시간 밖", "압축 파일"] },
+      "evidence": "MITRE ATT&CK T1048, T1560(Archive Collected Data): 유출 전에 자료를 압축해 묶고, 감시가 느슨한 시간에 내보낸다."
+    },
+    {
+      "id": "bulk_or_repeated",
+      "name": "많은 파일·같은 목적지 반복 전송",
+      "condition": "경보가 T1041 또는 T1048 이고, 목적지가 있으며, 파일이 50건 이상이거나 같은 목적지로 5번 이상 이어졌다.",
+      "match": { "mitreAny": ["T1041", "T1048"], "requiresDst": true, "minFiles": 50, "orMinCount": 5 },
+      "evidence": "MITRE ATT&CK T1041·T1030(Data Transfer Size Limits): 한 번에 많은 파일을 내보내거나, 눈에 띄지 않게 여러 번 나눠 같은 목적지로 보낸다."
+    }
+  ]
+}

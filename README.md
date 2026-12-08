@@ -282,3 +282,48 @@ node xdr\privilege\respond.mjs
 - 비밀번호 재설정·관리자 그룹 원상 복구는 이 모듈 범위 밖이다.
 - 이유 코드 `xdr_privilege_session_revoked` 가 운영 등록부에 있는지 확인하지 않았다.
 - `src/decider.mjs` 판정기 규칙은 고치지 않았다.
+
+## 🛡️ XDR 보너스 06: 자료 빼돌리기 (exfiltration)
+
+처음 보는 바깥 목적지로 큰 파일·많은 파일이 나가거나 업무 시간 밖에 압축 파일이 반출되는 유출(MITRE ATT&CK T1041 명령 통로로 유출, T1048 다른 프로토콜로 유출)을 경보에서 찾아, 신호가 2개 이상 겹치고 규칙 수준이 높은 경우만 그 목적지 주소를 막고, 신호가 하나뿐인 애매한 경우는 알림으로 남긴다. 수업 서버·자료실처럼 정상 경보에 나오는 목적지는 막지 않는다.
+
+### 파일
+
+| 파일 | 하는 일 |
+|---|---|
+| `xdr/exfiltration/read-alerts.mjs` | 경보 확인용. 시각·주소·계정·수준·설명만 뽑고 비밀값처럼 보이는 값은 가린다. decide.mjs 가 불러오지 않는다 |
+| `xdr/exfiltration/patterns.json` | 패턴 4개(대용량 외부 전송, 처음 보는·평소와 다른 목적지, 업무 시간 밖·압축 파일 반출, 많은 파일·같은 목적지 반복). T1041·T1048 근거. 기준 50MB·50건·5번은 수업용 경보를 보고 정한 값 |
+| `xdr/exfiltration/decide.mjs` | 심판이 부르는 판단 모듈. import·파일 읽기쓰기 없음. 신호 2개 이상 + 수준 10 이상이면 block, 신호 1개 이하는 최대 0.84로 alert, 수준 3 이하나 T1041·T1048 아니면 record |
+| `xdr/exfiltration/respond.mjs` | block 경보로 목적지 차단 규칙(만료 1시간, 근거 경보 번호)을 만들고, block·alert 를 `xdr/alerts.log` 에 쌓고, 판정기 앞에 확인 단계를 더한다. 정상 목적지 보호를 따로 시험한다 |
+| `xdr/exfiltration/result.json` | 실행기 결과 |
+| `xdr/exfiltration/block-rules.json` | 목적지 차단 규칙 8개 |
+
+### 다시 실행하는 방법
+
+```powershell
+node xdr\exfiltration\read-alerts.mjs
+npm run xdr:run -- exfiltration
+node xdr\exfiltration\respond.mjs
+```
+
+`respond.mjs` 는 실행할 때마다 `xdr/alerts.log` 에 20줄을 더 붙인다.
+
+### 내 PC에서 잰 값 (2026-12-08, 로컬 연습이며 심판 판정 아님)
+
+| 확인 | 값 |
+|---|---|
+| 경보 읽기 | 30건 · 30줄 · 일치 |
+| 판단 결과 | block 10 · alert 10 · record 10 |
+| 애매한 경보 (전송 전 압축, 수업 서버로 파일 수 증가, 실패 0바이트, 명령 통로의 짧은 이름) | ex-13, ex-17, ex-18, ex-19 모두 alert |
+| MITRE 번호가 있지만 수준 3인 작은 동기화 | ex-23 record |
+| 정상 이벤트 막음 | 0건 |
+| 확인 단계 시험 | 30/30 통과 |
+| 정상 목적지(수업 서버·자료실) | 2/2곳 통과 |
+
+### 한계
+
+- 판정기 요청 계약에 목적지 주소 항목이 없어, 목적지는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
+- 대용량·많은 파일·반복 기준은 고정 값이다. 사용자별 평소 전송량은 경보에 없어 비교하지 않았다.
+- USB 같은 물리 매체 유출(T1052)은 네트워크 목적지가 없어 이 모듈로 막을 수 없다.
+- 이유 코드 `xdr_exfiltration_blocked` 가 운영 등록부에 있는지 확인하지 않았다.
+- `src/decider.mjs` 판정기 규칙은 고치지 않았다.
