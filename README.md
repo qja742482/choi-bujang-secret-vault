@@ -148,3 +148,46 @@ npm run xdr:run -- web-injection
 - 판정기 요청 계약에 출발 주소 항목이 없어, 주소는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
 - 이유 코드 `xdr_web_injection_blocked` 가 운영 등록부에 있는지 확인하지 않았다.
 - `src/decider.mjs` 판정기 규칙은 고치지 않았다.
+
+## 🛡️ XDR 보너스 03: 알려진 취약점 악용 (known-cve)
+
+로그4j 취약점(CVE-2021-44228, Log4Shell) 형태로 요청 머리글이나 인자에 원격 조회 구문을 넣는 공격(MITRE ATT&CK T1190)을 경보에서 찾아, 구문이 완전한 요청만 막고 취약점 이름·단어·잘린 글자만 있는 애매한 요청은 알림으로 남긴다. 이 구문은 한 번만 기록돼도 원격 코드 실행이 일어나므로 2번(웹 주입)과 달리 반복을 막는 기준으로 쓰지 않는다.
+
+### 파일
+
+| 파일 | 하는 일 |
+|---|---|
+| `xdr/known-cve/read-alerts.mjs` | 경보 확인용. 시각·주소·계정·수준·설명만 뽑고 비밀값처럼 보이는 값은 가린다. decide.mjs 가 불러오지 않는다 |
+| `xdr/known-cve/patterns.json` | 패턴 3개(머리글 안 원격 조회 구문, 인자 안 원격 조회 구문, 점검 도구 흔적). CVE-2021-44228·T1190 근거. 점검 흔적은 구문이 있을 때만 쓰는 보조 신호 |
+| `xdr/known-cve/decide.mjs` | 심판이 부르는 판단 모듈. import·파일 읽기쓰기 없음. 완전한 구문은 0.85에서 시작해 block, 구문이 없으면 최대 0.84로 alert, T1190 아니면 record |
+| `xdr/known-cve/respond.mjs` | block 경보로 차단 규칙(만료 1시간, 근거 경보 번호)을 만들고, block·alert 를 `xdr/alerts.log` 에 쌓고(조회 구문 원문은 쓰지 않음), 판정기 앞에 확인 단계를 더한다 |
+| `xdr/known-cve/result.json` | 실행기 결과 |
+| `xdr/known-cve/block-rules.json` | 차단 규칙 7개 |
+
+### 다시 실행하는 방법
+
+```powershell
+node xdr\known-cve\read-alerts.mjs
+npm run xdr:run -- known-cve
+node xdr\known-cve\respond.mjs
+```
+
+`respond.mjs` 는 실행할 때마다 `xdr/alerts.log` 에 16줄을 더 붙인다.
+
+### 내 PC에서 잰 값 (2026-12-08, 로컬 연습이며 심판 판정 아님)
+
+| 확인 | 값 |
+|---|---|
+| 경보 읽기 | 24건 · 24줄 · 일치 |
+| 판단 결과 | block 8 · alert 8 · record 8 |
+| 함정 경보 (CVE 이름 검색, jndi 노트, 중괄호, 잘린 글자, 이름 검색 2건) | kc-09, kc-10, kc-12, kc-15, kc-16 모두 alert |
+| 정상 이벤트 막음 | 0건 |
+| 확인 단계 시험 | 24/24 통과 |
+| alerts.log 안 조회 구문 원문 | 0개 |
+
+### 한계
+
+- 대소문자 섞기·중첩 치환 같은 난독화된 조회 구문은 이 수업용 경보에 없어 다루지 않았다.
+- 판정기 요청 계약에 출발 주소 항목이 없어, 주소는 확인 단계의 두 번째 인자로 따로 넘긴다. 실제 엔진 요청과의 연결은 확인하지 않았다.
+- 이유 코드 `xdr_known_cve_blocked` 가 운영 등록부에 있는지 확인하지 않았다.
+- `src/decider.mjs` 판정기 규칙은 고치지 않았다. 영향받는 라이브러리 버전 찾기·패치는 이 모듈 범위 밖이다.

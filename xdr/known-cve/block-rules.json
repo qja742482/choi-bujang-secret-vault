@@ -1,0 +1,83 @@
+{
+  "schema": "known-cve.block-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "203.0.113.10",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-01",
+        "kc-02"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "CVE-2021-44228 · 요청 머리글 안의 원격 조회 구문"
+    },
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "198.51.100.16",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-03"
+      ],
+      "maxConfidence": 0.95,
+      "reason": "CVE-2021-44228 · 요청 인자 안의 원격 조회 구문 · 6번"
+    },
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "192.0.2.16",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-04"
+      ],
+      "maxConfidence": 0.95,
+      "reason": "CVE-2021-44228 · 요청 머리글 안의 원격 조회 구문 · 4번"
+    },
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "203.0.113.24",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-05"
+      ],
+      "maxConfidence": 0.95,
+      "reason": "CVE-2021-44228 · 요청 인자 안의 원격 조회 구문 + 알려진 취약점 점검 도구의 흔적"
+    },
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "198.51.100.24",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-06"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "CVE-2021-44228 · 요청 인자 안의 원격 조회 구문 · 8번"
+    },
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "192.0.2.24",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-07"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "CVE-2021-44228 · 요청 머리글 안의 원격 조회 구문"
+    },
+    {
+      "ruleId": "xdr.known_cve_block",
+      "srcip": "203.0.113.31",
+      "createdAt": "2026-12-08T03:04:54.013Z",
+      "expiresAt": "2026-12-08T04:04:54.013Z",
+      "evidenceAlertIds": [
+        "kc-08"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "CVE-2021-44228 · 요청 머리글 안의 원격 조회 구문 + 요청 인자 안의 원격 조회 구문"
+    }
+  ]
+}
