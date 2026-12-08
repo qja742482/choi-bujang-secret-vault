@@ -1,0 +1,179 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "brute-force",
+  "decisions": [
+    {
+      "alertId": "bf-01",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-02",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "alertId": "bf-03",
+      "action": "block",
+      "confidence": 0.95,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속 + 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "alertId": "bf-04",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-05",
+      "action": "block",
+      "confidence": 0.95,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속 + 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "alertId": "bf-06",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-07",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-08",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-09",
+      "action": "block",
+      "confidence": 0.95,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속 + 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "alertId": "bf-10",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-11",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-12",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-13",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-14",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-15",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-16",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-17",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-18",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-19",
+      "action": "alert",
+      "confidence": 0.5,
+      "reason": "T1110 · 패턴 기준에 못 미치는 실패: 막지 않고 알림"
+    },
+    {
+      "alertId": "bf-20",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-21",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-22",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-23",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-24",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-25",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-26",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-27",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    },
+    {
+      "alertId": "bf-28",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "T1110 해당 없음: 정상 이벤트로 기록"
+    }
+  ],
+  "counts": {
+    "block": 10,
+    "alert": 9,
+    "record": 9
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "brute-force.patterns.v1",
+  "moduleKey": "brute-force",
+  "technique": "T1110",
+  "note": "MITRE ATT&CK T1110(Brute Force)에 근거한 패턴만 둔다. 근거 없는 패턴은 넣지 않는다. 기준값은 MITRE가 정한 숫자가 아니라, 수업용 경보를 보고 정한 값이다.",
+  "patterns": [
+    {
+      "id": "rapid_failures",
+      "name": "짧은 시간 같은 주소의 로그인 실패 연속",
+      "condition": "경보가 T1110으로 분류되고, 같은 주소에서 로그인 실패가 짧은 시간에 수십 건(기준 15건 이상) 이어지며, 그 뒤 성공 기록이 없다.",
+      "match": {
+        "mitre": "T1110",
+        "minFailures": 15,
+        "excludeIfDescriptionHas": ["성공했"]
+      },
+      "evidence": "MITRE ATT&CK T1110.001 Password Guessing: 한 계정에 비밀번호를 하나씩 바꿔 가며 반복해서 넣어 보는 공격."
+    },
+    {
+      "id": "many_accounts_same_password",
+      "name": "여러 계정에 같은 비밀번호 대입",
+      "condition": "경보가 T1110으로 분류되고, 같은 주소가 여러 계정(기준 5개 이상)에 같은 비밀번호를 넣거나 계정 이름을 바꿔 가며 실패를 쌓는다.",
+      "match": {
+        "mitre": "T1110",
+        "minAccounts": 5,
+        "descriptionHasAny": ["여러 계정", "같은 비밀번호", "계정 이름을 바꿔"]
+      },
+      "evidence": "MITRE ATT&CK T1110.003 Password Spraying, T1110.004 Credential Stuffing: 흔한 비밀번호나 유출된 비밀번호를 여러 계정에 넣어 보는 공격 (23앤드미 사고 유형)."
+    }
+  ]
+}

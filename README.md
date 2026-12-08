@@ -102,3 +102,11 @@
 ### 3. README 운영 명세 및 복구 가이드 작성 (만들기 3)
 - **문서화 및 엔진 명시**: 검사한 커밋(`d0d1c08`)을 기준으로 학생 판정기, 탐지 규칙, 접속 앱, 자료실의 운영 가이드를 `README.md`에 작성합니다.
 - **재현 순서 및 보안 준수**: ALEPH SDP 엔진 사용 출처를 명시하고, 비밀값은 소스코드에 하드코딩하지 않으며, 설치·실행·중지·복구의 명확한 재현 순서를 포함합니다.
+## 🛡️ XDR 보너스 01: 무차별 로그인 (brute-force)
+
+- 경보: `xdr/fixtures/brute-force.json` (수업용 Wazuh 모양, 28건). 원본은 고치지 않는다.
+- 판단: `xdr/brute-force/decide.mjs` 가 MITRE ATT&CK T1110 패턴 2개(`patterns.json`)로 경보마다 block·alert·record 와 확신도를 낸다. import·파일 읽기·네트워크 없음.
+- 대응: `xdr/brute-force/respond.mjs` 가 block 후보만 차단 규칙(만료 1시간 + 근거 경보 번호)으로 만들고, block·alert 를 `xdr/alerts.log` 에 한 줄씩 쌓는다. 판정기 `src/decider.mjs` 앞에 확인 단계를 하나 더할 뿐 기존 규칙은 고치지 않는다.
+- 다시 실행: `node xdr/brute-force/read-alerts.mjs` → `npm run xdr:run -- brute-force` → `node xdr/brute-force/respond.mjs`
+- 로컬 결과: block 10 · alert 9 · record 9, 정상 이벤트 차단 0건, 확인 단계 시험 28/28. 로컬 연습이며 심판 판정이 아니다.
+- 한계: 판정기 요청 계약에 출발 주소 항목이 없어 주소는 XDR 쪽에서 넘긴다(실제 엔진 연결 미확인). 이유 코드 `xdr_brute_force_blocked` 의 운영 등록 여부 미확인.

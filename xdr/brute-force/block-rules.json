@@ -1,0 +1,105 @@
+{
+  "schema": "brute-force.block-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "203.0.113.10",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-01",
+        "bf-02"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "198.51.100.20",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-03"
+      ],
+      "maxConfidence": 0.95,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속 + 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "192.0.2.30",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-04"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "203.0.113.21",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-05"
+      ],
+      "maxConfidence": 0.95,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속 + 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "198.51.100.44",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-06"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "203.0.113.15",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-07"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "192.0.2.18",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-08"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "198.51.100.8",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-09"
+      ],
+      "maxConfidence": 0.95,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속 + 여러 계정에 같은 비밀번호 대입"
+    },
+    {
+      "ruleId": "xdr.brute_force_block",
+      "srcip": "203.0.113.40",
+      "createdAt": "2026-12-08T00:44:27.052Z",
+      "expiresAt": "2026-12-08T01:44:27.052Z",
+      "evidenceAlertIds": [
+        "bf-10"
+      ],
+      "maxConfidence": 0.9,
+      "reason": "T1110 · 짧은 시간 같은 주소의 로그인 실패 연속"
+    }
+  ]
+}
